@@ -9,4 +9,6 @@ func main() {
 	addTodo("Walk the dog")
 
 	listTodos()
+
+	saveTodos(filename)
 }
