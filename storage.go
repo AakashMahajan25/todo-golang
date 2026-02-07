@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"os"
 	"encoding/json"
 )
@@ -15,5 +16,11 @@ func saveTodos(filename string) error {
 		return err
 	}
 
-	return os.WriteFile(filename, data, 0644)
+	err = os.WriteFile(filename, data, 0644)
+	if err != nil {
+		return err
+	}
+
+	fmt.Printf("Saved todos to file: %s\n", filename)
+	return nil
 }

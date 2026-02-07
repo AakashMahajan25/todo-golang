@@ -7,6 +7,11 @@ func main() {
 
 	addTodo("Buy groceries")
 	addTodo("Walk the dog")
+	addTodo("Read a book")
+
+	listTodos()
+
+	removeTodo("Buy groceries")
 
 	listTodos()
 

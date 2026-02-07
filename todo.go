@@ -21,9 +21,15 @@ func addTodo(title string) {
 	fmt.Printf("Added todo: %s\n", todo.Title)
 }
 
-func removeTodo(id string) {
-	delete(todos, id)
-	fmt.Printf("Removed todo with ID: %s\n", id)
+func removeTodo(title string) {
+	for id, todo := range todos {
+		if todo.Title == title {
+			delete(todos, id)
+			fmt.Printf("Removed todo with title: %s\n", title)
+			return
+		}
+	}
+	fmt.Printf("No todo found with title: %s\n", title)
 }
 
 func listTodos() {
